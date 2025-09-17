@@ -1,0 +1,19 @@
+RewriteEngine On
+RewriteBase /mini-bimbel/
+
+# biarkan file/folder asli & .php jalan apa adanya
+RewriteCond %{REQUEST_URI} \.php$ [OR]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# rute cantik → file php
+RewriteRule ^$ index.php [L,QSA]
+RewriteRule ^dashboard/?$ dashboard.php [L,QSA]
+RewriteRule ^schedules/?$ schedules.php [L,QSA]
+RewriteRule ^approvals/?$ approvals.php [L,QSA]
+RewriteRule ^attendance/?$ attendance.php [L,QSA]
+RewriteRule ^payroll/?$ payroll.php [L,QSA]
+RewriteRule ^leaderboard/?$ leaderboard.php [L,QSA]
+RewriteRule ^wallet/?$ wallet.php [L,QSA]        # <— ini penting
+RewriteRule ^logout/?$ logout.php [L,QSA]
